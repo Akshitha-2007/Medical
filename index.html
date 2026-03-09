@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Appointment System</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef6ff;
+text-align:center;
+}
+
+.container{
+width:420px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+h1{
+color:#1e6bb8;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:5px;
+border:1px solid gray;
+}
+
+button{
+padding:10px;
+width:95%;
+background:#1e6bb8;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#155799;
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+color:green;
+}
+
+.history{
+margin-top:20px;
+text-align:left;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🏥 Hospital Appointment Booking</h1>
+
+<div class="container">
+
+<label>Disease Category</label>
+
+<select id="disease" onchange="showDoctors()">
+<option value="">Select Disease</option>
+<option value="heart">Heart Problem</option>
+<option value="skin">Skin Disease</option>
+<option value="eye">Eye Problem</option>
+<option value="general">General Physician</option>
+<option value="bone">Bone Problem</option>
+</select>
+
+<label>Select Doctor</label>
+
+<select id="doctor">
+<option>Select Doctor</option>
+</select>
+
+<label>Appointment Date</label>
+<input type="date" id="date">
+
+<label>Appointment Time</label>
+
+<select id="time">
+<option>9:00 AM</option>
+<option>10:00 AM</option>
+<option>11:00 AM</option>
+<option>2:00 PM</option>
+<option>3:00 PM</option>
+<option>4:00 PM</option>
+</select>
+
+<h3>Patient Details</h3>
+
+<input type="text" id="name" placeholder="Patient Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<input type="tel" id="phone" placeholder="Phone Number">
+
+<button onclick="bookAppointment()">Book Appointment</button>
+
+<p id="result"></p>
+
+<div class="history">
+<h3>Appointment History</h3>
+<ul id="history"></ul>
+</div>
+
+</div>
+
+<script>
+
+function showDoctors(){
+
+let disease=document.getElementById("disease").value;
+let doctor=document.getElementById("doctor");
+
+doctor.innerHTML="";
+
+if(disease=="heart"){
+doctor.innerHTML+="<option>Dr.Rajesh - Cardiologist</option>";
+doctor.innerHTML+="<option>Dr.Sunil - Heart Specialist</option>";
+}
+
+else if(disease=="skin"){
+doctor.innerHTML+="<option>Dr.Anita - Dermatologist</option>";
+doctor.innerHTML+="<option>Dr.Latha - Skin Specialist</option>";
+}
+
+else if(disease=="eye"){
+doctor.innerHTML+="<option>Dr.Kumar - Ophthalmologist</option>";
+doctor.innerHTML+="<option>Dr.Ravi - Eye Surgeon</option>";
+}
+
+else if(disease=="general"){
+doctor.innerHTML+="<option>Dr.Meena - General Physician</option>";
+doctor.innerHTML+="<option>Dr.Arun - Family Doctor</option>";
+}
+
+else if(disease=="bone"){
+doctor.innerHTML+="<option>Dr.Vikram - Orthopedic</option>";
+doctor.innerHTML+="<option>Dr.Priya - Bone Specialist</option>";
+}
+
+}
+
+function generateID(){
+
+return "APT"+Math.floor(Math.random()*10000);
+
+}
+
+function bookAppointment(){
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let phone=document.getElementById("phone").value;
+let doctor=document.getElementById("doctor").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+
+if(name=="" || age=="" || phone==""){
+alert("Please fill all patient details");
+return;
+}
+
+let id=generateID();
+
+let appointment={
+id:id,
+name:name,
+doctor:doctor,
+date:date,
+time:time
+};
+
+let appointments=JSON.parse(localStorage.getItem("appointments"))||[];
+
+appointments.push(appointment);
+
+localStorage.setItem("appointments",JSON.stringify(appointments));
+
+document.getElementById("result").innerHTML=
+"✅ Appointment Confirmed! ID: "+id;
+
+showHistory();
+
+}
+
+function showHistory(){
+
+let history=document.getElementById("history");
+
+history.innerHTML="";
+
+let appointments=JSON.parse(localStorage.getItem("appointments"))||[];
+
+appointments.forEach(function(app){
+
+let li=document.createElement("li");
+
+li.textContent=app.id+" | "+app.name+" | "+app.doctor+" | "+app.date+" | "+app.time;
+
+history.appendChild(li);
+
+});
+
+}
+
+showHistory();
+
+</script>
+
+</body>
+</html>
+
